@@ -18,7 +18,7 @@ const OLDEST_YEAR = 2000;
 // 投稿していない人に見せる口コミの件数
 const PREVIEW_COUNT = 2;
 
-const SITE_NAME = '授業クチコミ（仮）';
+const SITE_NAME = '授業クチコミ';
 
 // 全角英数字を半角にするなど表記を揃え、前後と連続する空白を整える
 // 例：「 英語Ⅰ　Ａ 」→「英語I A」
