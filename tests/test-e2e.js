@@ -54,7 +54,8 @@ const errors = [];
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
   try {
     let targets;
-    for (let i = 0; i < 50 && !targets; i++) {
+    // Chrome の起動を最大30秒待つ（PC が重いと時間がかかる）
+    for (let i = 0; i < 150 && !targets; i++) {
       try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); } catch { await sleep(200); }
     }
     const page = targets.find((t) => t.type === 'page');

@@ -5,7 +5,13 @@ const resultCount = document.getElementById('result-count');
 const resultList = document.getElementById('result-list');
 
 async function showResults() {
-  const courses = await Data.searchCourses(searchInput.value);
+  let courses;
+  try {
+    courses = await Data.searchCourses(searchInput.value);
+  } catch (err) {
+    resultCount.textContent = err instanceof DataError ? err.message : '読み込みに失敗しました';
+    return;
+  }
 
   resultList.replaceChildren();
   resultCount.textContent = courses.length > 0 ? `${courses.length}件` : '該当する授業がありません';

@@ -170,7 +170,7 @@ function createReportControl(reviewId) {
       await Data.reportReview(reviewId, reasonSelect.value);
       panel.replaceChildren(createElement('span', { className: 'muted', text: '通報しました。内容を確認して対応します。' }));
     } catch (error) {
-      status.textContent = error.code === 'ALREADY_REPORTED' ? 'この口コミはすでに通報済みです' : '通報に失敗しました';
+      status.textContent = error instanceof DataError ? error.message : '通報に失敗しました';
     }
   });
 
@@ -211,9 +211,7 @@ form.addEventListener('submit', async (event) => {
     showMessage(reviewsMessage, '投稿しました。ありがとうございます！すべての口コミが読めるようになりました。', 'success');
     document.getElementById('reviews-heading').scrollIntoView({ behavior: 'smooth' });
   } catch (err) {
-    const message = err.code === 'ALREADY_POSTED' || err.code === 'INVALID'
-      ? err.message
-      : '投稿に失敗しました。時間をおいてもう一度お試しください。';
+    const message = err instanceof DataError ? err.message : '投稿に失敗しました。時間をおいてもう一度お試しください。';
     showMessage(formMessage, message, 'error');
   } finally {
     submitButton.disabled = false;
@@ -240,4 +238,7 @@ async function loadPage() {
   courseSection.hidden = false;
 }
 
-loadPage();
+loadPage().catch((err) => {
+  const message = err instanceof DataError ? err.message : '読み込みに失敗しました。ページを読み込み直してください。';
+  showMessage(pageMessage, message, 'error');
+});

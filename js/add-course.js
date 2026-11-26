@@ -72,7 +72,7 @@ form.addEventListener('submit', async (event) => {
       formMessage.replaceChildren('同じ授業がすでにあります：', courseLink(err.detail.course));
       formMessage.hidden = false;
     } else {
-      const message = err.code === 'INVALID' ? err.message : '追加に失敗しました。時間をおいてもう一度お試しください。';
+      const message = err instanceof DataError ? err.message : '追加に失敗しました。時間をおいてもう一度お試しください。';
       showMessage(formMessage, message, 'error');
     }
     submitButton.disabled = false;

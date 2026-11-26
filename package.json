@@ -1,0 +1,13 @@
+{
+  "name": "class-review",
+  "private": true,
+  "description": "大学生向け授業口コミサイト（テスト用の設定。サイト本体はビルド不要）",
+  "scripts": {
+    "test:data": "node tests/test-data.js",
+    "test:e2e": "node tests/test-e2e.js",
+    "test:schema": "node tests/test-schema.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.2.17"
+  }
+}

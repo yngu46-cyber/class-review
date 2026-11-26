@@ -41,6 +41,7 @@ Node.js が必要です。`site` フォルダで次を実行します。
 |---|---|
 | `node tests/test-data.js` | `js/data.js` のデータ処理（検索・集計・投稿特典・重複防止など）を確認 |
 | `node tests/test-e2e.js` | Chrome を自動操作し、スマホ幅で画面のボタン操作を確認（40項目）。Chrome が必要 |
+| `node tests/test-schema.mjs` | `supabase/schema.sql` を PC 上の PostgreSQL（PGlite）で実行し、権限・制約・関数を確認（46項目）。初回だけ `npm install` が必要 |
 
 E2E テストは毎回まっさらなブラウザで動くので、自分のブラウザの試作データには影響しません。
 Phase 2 で `data.js` を Supabase 版に置き換えたら、`test-data.js` は作り直しが必要です（`test-e2e.js` は画面の確認なので、ほぼそのまま使えます）。
