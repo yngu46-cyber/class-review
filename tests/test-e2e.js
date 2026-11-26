@@ -167,7 +167,7 @@ const errors = [];
 
     // ---------- 6. 利用規約 ----------
     await open('terms.html');
-    check('利用規約: 表示される', await evaluate(`${H} return $('h1').textContent.startsWith('利用規約') && $$('.terms li').length === 5;`));
+    check('利用規約: 表示される', await evaluate(`${H} return $('h1').textContent.startsWith('利用規約') && $$('.terms li').length === 12;`));
     check('利用規約: 横にはみ出さない', await evaluate(noOverflow));
 
     // ---------- 7. リセット ----------

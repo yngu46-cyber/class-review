@@ -56,6 +56,8 @@ const ins = await db.query(`insert into public.courses (name, day, period, term)
 check('授業を追加できる（id を返せる）', ins.rows[0].id === 1);
 const by = await db.query(`select id, name from public.courses`);
 check('授業を読める', by.rows.length === 1);
+await expectError('授業を追加した人（created_by）は読めない', `select created_by from public.courses`, [], '42501');
+await expectError('select * でも created_by は読めない', `select * from public.courses`, [], '42501');
 await db.query(`insert into public.courses (name, day, period, term) values ('英語I', 3, 1, '前期'), ('線形代数', 4, 2, '通年'), ('実習', null, null, '集中')`);
 await expectError('授業の重複は 23505', `insert into public.courses (name, day, period, term) values ('英語I', 1, 2, '前期')`, [], '23505');
 await expectError('集中講義の重複も 23505（NULLS NOT DISTINCT）', `insert into public.courses (name, day, period, term) values ('実習', null, null, '集中')`, [], '23505');

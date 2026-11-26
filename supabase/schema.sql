@@ -68,7 +68,8 @@ alter table public.reports enable row level security;
 
 revoke all on public.courses, public.reviews, public.reports from anon, authenticated;
 
-grant select on public.courses to anon, authenticated;
+-- created_by（追加した人の匿名ID）は読ませない。同じ人が追加した授業を結び付けられないようにする
+grant select (id, name, day, period, term, created_at) on public.courses to anon, authenticated;
 grant insert (name, day, period, term) on public.courses to authenticated;
 grant insert (course_id, easiness, difficulty, interest, eval_methods, exam_open_book, exam_formats, comment, taken_year)
   on public.reviews to authenticated;
