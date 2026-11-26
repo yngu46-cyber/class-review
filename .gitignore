@@ -1,0 +1,12 @@
+# OS・エディタが作るファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Node.js（将来使う場合）
+node_modules/
+
+# 秘密情報（Supabase の service_role key などは絶対にコミットしない）
+.env
+.env.*

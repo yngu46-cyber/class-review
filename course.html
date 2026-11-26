@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業クチコミ（仮）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="site-title">授業クチコミ（仮）</a>
+  </header>
+
+  <main>
+    <p id="page-message" class="message" hidden></p>
+
+    <div id="course-section" hidden>
+      <h1 id="course-title"></h1>
+
+      <section>
+        <h2>みんなの評価</h2>
+        <div id="stats"></div>
+      </section>
+
+      <section>
+        <h2 id="reviews-heading">口コミ</h2>
+        <p id="reviews-message" class="message" hidden></p>
+        <ul id="review-list" class="review-list"></ul>
+        <p id="locked-notice" class="locked-notice" hidden></p>
+      </section>
+
+      <section id="form-section">
+        <h2>口コミを書く</h2>
+        <p id="already-posted" class="muted" hidden>この授業にはもう口コミを投稿済みです。</p>
+
+        <form id="review-form" novalidate>
+          <fieldset>
+            <legend>楽単度 <span class="hint">1＝きつい 5＝楽</span></legend>
+            <div class="choices" data-name="easiness" data-type="radio"></div>
+          </fieldset>
+          <fieldset>
+            <legend>難易度 <span class="hint">1＝やさしい 5＝難しい</span></legend>
+            <div class="choices" data-name="difficulty" data-type="radio"></div>
+          </fieldset>
+          <fieldset>
+            <legend>面白さ・学び <span class="hint">1＝いまいち 5＝とても良い</span></legend>
+            <div class="choices" data-name="interest" data-type="radio"></div>
+          </fieldset>
+          <fieldset>
+            <legend>評価方法 <span class="hint">当てはまるものすべて</span></legend>
+            <div class="choices" data-name="eval_methods" data-type="checkbox"></div>
+          </fieldset>
+          <fieldset>
+            <legend>テストの持ち込み</legend>
+            <div class="choices" data-name="exam_open_book" data-type="radio"></div>
+          </fieldset>
+          <fieldset>
+            <legend>出題形式 <span class="hint">任意・複数可</span></legend>
+            <div class="choices" data-name="exam_formats" data-type="checkbox"></div>
+          </fieldset>
+
+          <label for="taken-year">受講年度</label>
+          <select id="taken-year" name="taken_year"></select>
+
+          <label for="comment">ひとことコメント <span class="hint">任意</span></label>
+          <textarea id="comment" name="comment" rows="3" placeholder="テスト対策のコツや授業の雰囲気など"></textarea>
+          <p id="comment-count" class="hint counter"></p>
+
+          <p class="hint">誹謗中傷・個人情報・先生を特定できる内容は書かないでください（<a href="terms.html">利用規約</a>）。</p>
+          <p id="form-message" class="message" hidden></p>
+          <button id="submit-button" type="submit" class="primary-button">投稿する</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="terms.html">利用規約</a>
+    <button id="reset-button" type="button" class="link-button">試作データをリセット</button>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/dummy-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/course.js"></script>
+</body>
+</html>

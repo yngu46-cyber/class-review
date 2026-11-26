@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業を追加 | 授業クチコミ（仮）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="site-title">授業クチコミ（仮）</a>
+  </header>
+
+  <main>
+    <h1>授業を追加</h1>
+    <p class="muted">同じ授業がすでにないか、候補を確認してから追加してください。</p>
+
+    <form id="course-form" novalidate>
+      <label for="course-name">授業名</label>
+      <input id="course-name" name="name" autocomplete="off" placeholder="例：英語I">
+
+      <div id="similar-box" class="similar-box" hidden>
+        <p class="hint">似た授業があります。同じ授業ならこちらから口コミを書けます：</p>
+        <ul id="similar-list" class="similar-list"></ul>
+      </div>
+
+      <label for="course-term">学期</label>
+      <select id="course-term" name="term"></select>
+
+      <div id="when-fields" class="field-row">
+        <div>
+          <label for="course-day">曜日</label>
+          <select id="course-day" name="day"></select>
+        </div>
+        <div>
+          <label for="course-period">時限</label>
+          <select id="course-period" name="period"></select>
+        </div>
+      </div>
+
+      <p class="hint">先生の名前は入れません。同じ名前の授業は曜日・時限で区別します。</p>
+      <p id="form-message" class="message" hidden></p>
+      <button id="submit-button" type="submit" class="primary-button">追加する</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <a href="terms.html">利用規約</a>
+    <button id="reset-button" type="button" class="link-button">試作データをリセット</button>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/dummy-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/add-course.js"></script>
+</body>
+</html>
