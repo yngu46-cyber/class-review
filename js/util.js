@@ -40,13 +40,3 @@ function showMessage(element, text, type = 'info') {
   element.className = `message message-${type}`;
   element.hidden = !text;
 }
-
-// フッターの「試作データをリセット」ボタン（全画面共通）
-const resetButton = document.getElementById('reset-button');
-if (resetButton) {
-  resetButton.addEventListener('click', async () => {
-    if (!confirm('追加した授業・口コミ・通報を消して、ダミーデータに戻します。よろしいですか？')) return;
-    await Data.resetPrototype();
-    location.reload();
-  });
-}

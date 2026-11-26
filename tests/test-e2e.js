@@ -1,14 +1,27 @@
-// Chrome を DevTools Protocol で操作して、試作サイトの画面操作を確認する
+// Chrome を DevTools Protocol で操作して、サイトの画面操作を確認する
 // 使い方（site フォルダで）: node tests/test-e2e.js
 // Chrome の場所が違うときは、環境変数 CHROME_PATH で指定する
+// 本番の Supabase に書き込まないよう、サイトを一時フォルダにコピーし、
+// データ層を試作版（dummy-data.js + data.js）に差し替えて確認する
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { pathToFileURL } = require('url');
 
-const siteDir = path.join(__dirname, '..');
 const workDir = os.tmpdir();
+const srcDir = path.join(__dirname, '..');
+const siteDir = path.join(workDir, `e2e-site-${Date.now()}`);
+const SUPABASE_SCRIPTS = /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^"]*"><\/script>\s*<script src="js\/supabase-config\.js"><\/script>\s*<script src="js\/data-supabase\.js"><\/script>/;
+const PROTOTYPE_SCRIPTS = '<script src="js/dummy-data.js"></script>\n  <script src="js/data.js"></script>';
+function prepareSite() {
+  fs.cpSync(srcDir, siteDir, { recursive: true, filter: (p) => !['node_modules', '.git'].includes(path.basename(p)) });
+  for (const file of ['index.html', 'course.html', 'add-course.html']) {
+    const html = fs.readFileSync(path.join(siteDir, file), 'utf8');
+    if (!SUPABASE_SCRIPTS.test(html)) throw new Error(`${file} に Supabase 版の script タグが見つかりません`);
+    fs.writeFileSync(path.join(siteDir, file), html.replace(SUPABASE_SCRIPTS, PROTOTYPE_SCRIPTS));
+  }
+}
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const PORT = 9333;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -50,6 +63,7 @@ async function waitForLoad(ms = 1500) {
 const errors = [];
 
 (async () => {
+  prepareSite();
   const profile = path.join(workDir, `e2e-profile-${Date.now()}`);
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
   try {
@@ -158,7 +172,7 @@ const errors = [];
 
     // ---------- 7. リセット ----------
     await open('index.html');
-    await evaluate(`${H} window.confirm = () => true; $('#reset-button').click(); return true;`);
+    await evaluate(`Data.resetPrototype().then(() => location.reload()); return true;`);
     await waitForLoad();
     check('リセット: 追加した授業が消え8件に戻る', await evaluate(`${H} return $$('#result-list li').length === 8;`));
     await open('course.html', '?id=1');
@@ -172,6 +186,7 @@ const errors = [];
     chrome.kill();
     await sleep(500);
     try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
+    try { fs.rmSync(siteDir, { recursive: true, force: true }); } catch {}
   }
 
   const failed = results.filter((r) => !r.ok).length;
